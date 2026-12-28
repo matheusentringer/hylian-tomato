@@ -1,0 +1,78 @@
+{
+  "hearty": {
+    "description": "Extra hearts",
+    "label": "Extra hearts (Hearty)"
+  },
+  "energizing": {
+    "description": "Restores stamina",
+    "label": "Restores stamina (Energizing)"
+  },
+  "enduring": {
+    "description": "Extra stamina",
+    "label": "Extra stamina (Enduring)"
+  },
+  "mighty": {
+    "description": "Attack up",
+    "label": "Attack up (Mighty)"
+  },
+  "tough": {
+    "description": "Defense up",
+    "label": "Defense up (Tough)"
+  },
+  "hasty": {
+    "description": "Speed up",
+    "label": "Speed up (Hasty)"
+  },
+  "sneaky": {
+    "description": "Stealth up",
+    "label": "Stealth up (Sneaky)"
+  },
+  "spicy": {
+    "description": "Cold resistance",
+    "label": "Cold resistance (Spicy)"
+  },
+  "chilly": {
+    "description": "Heat resistance",
+    "label": "Heat resistance (Chilly)"
+  },
+  "electro": {
+    "description": "Shock resistance",
+    "label": "Shock resistance (Electro)"
+  },
+  "fireproof": {
+    "description": "Fire resistance",
+    "label": "Fire resistance (Fireproof)"
+  },
+  "sunny": {
+    "description": "Heals gloom damage",
+    "label": "Heals gloom damage (Sunny)"
+  },
+  "gloomResistance": {
+    "description": "Gloom resistance",
+    "label": "Gloom resistance"
+  },
+  "bright": {
+    "description": "Body glows in the dark",
+    "label": "Body glows in the dark (Bright)"
+  },
+  "sticky": {
+    "description": "Less slipping on wet surfaces",
+    "label": "Less slipping on wet surfaces (Sticky)"
+  },
+  "swimSpeed": {
+    "description": "Faster swimming",
+    "label": "Faster swimming"
+  },
+  "hotWeatherAttack": {
+    "description": "Attack up in the heat",
+    "label": "Attack up in the heat"
+  },
+  "coldWeatherAttack": {
+    "description": "Attack up in the cold",
+    "label": "Attack up in the cold"
+  },
+  "stormyWeatherAttack": {
+    "description": "Attack up in storms",
+    "label": "Attack up in storms"
+  }
+}
