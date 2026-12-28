@@ -9,6 +9,12 @@
   color: var(--color-text);
 }
 
+/* Inline, so that the list wraps below it like the rest of the text. */
+.icon {
+  margin-right: 5px;
+  vertical-align: -3px;
+}
+
 /* The button is taller than its text, which already leaves space below it. */
 .collapsible {
   margin-bottom: -8px;

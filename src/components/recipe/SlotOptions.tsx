@@ -1,10 +1,12 @@
 import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import type { EffectId } from '../../data/effects';
 import type { IngredientId } from '../../data/ingredients';
 import { getPossibleEffects, groupByEffect } from '../../domain/effectOutcome';
 import { type GameSlot, getVisibleOptions } from '../../domain/gameRecipes';
 import { useListFormat } from '../../i18n/useListFormat';
 import { useNames } from '../../i18n/useNames';
+import { EffectIcon } from '../icons/EffectIcon';
 import { TextButton } from '../ui/TextButton';
 import styles from './SlotOptions.module.css';
 
@@ -65,6 +67,7 @@ function OptionsByEffect({ options }: { options: readonly IngredientId[] }) {
     return (
       <OptionGroup
         key={title}
+        effect={effect}
         title={groups.length > 1 ? title : undefined}
         text={list(ingredients.map(names.ingredient))}
       />
@@ -99,12 +102,24 @@ function NarrowedOptions({ slot }: { slot: GameSlot }) {
   );
 }
 
-function OptionGroup({ title, text }: { title?: string; text: string }) {
+interface OptionGroupProps {
+  title?: string;
+  /** Shows the effect icon beside the title. */
+  effect?: EffectId;
+  text: string;
+}
+
+function OptionGroup({ title, effect, text }: OptionGroupProps) {
   const { t } = useTranslation('recipeCard');
 
   return (
     <p className={styles.group}>
-      {title && <strong className={styles.title}>{t('optionGroup', { title })} </strong>}
+      {title && (
+        <strong className={styles.title}>
+          {effect && <EffectIcon className={styles.icon} effect={effect} size={16} />}
+          {t('optionGroup', { title })}{' '}
+        </strong>
+      )}
       {text}
     </p>
   );

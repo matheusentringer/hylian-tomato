@@ -12,7 +12,6 @@
   "noEffect": "No effect",
   "withEffect": "With the effect",
   "neutral": "Neutral, to fill the rest",
-  "effect": "Effect",
   "ingredientGivesEffect": "{{ingredient}} gives \"{{effect}}\"",
   "cancelableTitle": "Effect can be canceled",
   "cancelableText": "{{cause}}, but an ingredient with a different effect cancels both. To keep it, use: {{keepers}}.",

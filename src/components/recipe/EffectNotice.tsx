@@ -4,10 +4,13 @@ import { type EffectOutcome, getFixedEffect } from '../../domain/effectOutcome';
 import type { GameSlot } from '../../domain/gameRecipes';
 import { useListFormat } from '../../i18n/useListFormat';
 import { useNames } from '../../i18n/useNames';
+import { EffectIcon } from '../icons/EffectIcon';
 import { LineIcon } from '../icons/LineIcon';
-import { effectLinePath, warningLinePath } from '../icons/linePaths';
+import { warningLinePath } from '../icons/linePaths';
 import styles from './EffectNotice.module.css';
 import { useSlotLabel } from './useSlotLabel';
+
+const warningIcon = <LineIcon className={styles.icon} path={warningLinePath} size={26} />;
 
 /** Tells which effect the dish gives, or why it may have none. */
 export function EffectNotice({ outcome }: { outcome: EffectOutcome }) {
@@ -22,15 +25,17 @@ export function EffectNotice({ outcome }: { outcome: EffectOutcome }) {
 
     case 'guaranteed':
       return (
-        <Notice tone="guaranteed" iconPath={effectLinePath}>
-          <p className={styles.caption}>{t('recipeCard:effect')}</p>
+        <Notice
+          tone="guaranteed"
+          icon={<EffectIcon className={styles.icon} effect={outcome.effect} size={26} />}
+        >
           <p className={styles.effect}>{t(`effects:${outcome.effect}.label`)}</p>
         </Notice>
       );
 
     case 'cancelable':
       return (
-        <Notice tone="warning" iconPath={warningLinePath}>
+        <Notice tone="warning" icon={warningIcon}>
           <p className={styles.title}>{t('recipeCard:cancelableTitle')}</p>
           <p className={styles.explanation}>
             {t('recipeCard:cancelableText', {
@@ -45,7 +50,7 @@ export function EffectNotice({ outcome }: { outcome: EffectOutcome }) {
       const causes = outcome.sources.map(describeCause);
 
       return (
-        <Notice tone="warning" iconPath={warningLinePath}>
+        <Notice tone="warning" icon={warningIcon}>
           <p className={styles.title}>{t('recipeCard:alwaysCanceledTitle')}</p>
           <p className={styles.explanation}>
             {causes.length === 1
@@ -78,14 +83,14 @@ function useCauseDescription() {
 
 interface NoticeProps {
   tone: 'guaranteed' | 'warning';
-  iconPath: string;
+  icon: ReactNode;
   children: ReactNode;
 }
 
-function Notice({ tone, iconPath, children }: NoticeProps) {
+function Notice({ tone, icon, children }: NoticeProps) {
   return (
     <div className={`${styles.notice} ${styles[tone]}`}>
-      <LineIcon className={styles.icon} path={iconPath} size={26} />
+      {icon}
       <div className={styles.content}>{children}</div>
     </div>
   );

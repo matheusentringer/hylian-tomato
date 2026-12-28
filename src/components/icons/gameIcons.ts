@@ -1,3 +1,4 @@
+import type { EffectId } from '../../data/effects';
 import type { IngredientId } from '../../data/ingredients';
 
 /** Every image inside src/assets/icons, found automatically at build time. */
@@ -14,4 +15,8 @@ export function getIngredientIconUrl(ingredient: IngredientId): string | undefin
 
 export function getRecipeIconUrl(recipeId: string): string | undefined {
   return iconUrls[`/src/assets/icons/recipes/${recipeId}.webp`];
+}
+
+export function getEffectIconUrl(effect: EffectId): string | undefined {
+  return iconUrls[`/src/assets/icons/effects/${effect}.webp`];
 }

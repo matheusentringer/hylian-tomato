@@ -6,11 +6,14 @@ interface GameIconProps {
   linePath: string;
   size: number;
   strokeWidth?: number;
+  className?: string;
 }
 
-export function GameIcon({ imageUrl, linePath, size, strokeWidth }: GameIconProps) {
+export function GameIcon({ imageUrl, linePath, size, strokeWidth, className }: GameIconProps) {
   if (imageUrl) {
-    return <img src={imageUrl} alt="" width={size} height={size} loading="lazy" />;
+    return (
+      <img className={className} src={imageUrl} alt="" width={size} height={size} loading="lazy" />
+    );
   }
-  return <LineIcon path={linePath} size={size} strokeWidth={strokeWidth} />;
+  return <LineIcon className={className} path={linePath} size={size} strokeWidth={strokeWidth} />;
 }

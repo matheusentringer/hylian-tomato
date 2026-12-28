@@ -5,14 +5,23 @@
   gap: 10px 14px;
 }
 
-.label {
-  font-weight: 700;
+.field {
+  position: relative;
+  max-width: 100%;
+}
+
+/* The closed select only shows text, so the icon of the chosen effect lies over it. */
+.icon {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  pointer-events: none;
 }
 
 .select {
   max-width: 100%;
   height: 46px;
-  padding: 0 44px 0 14px;
+  padding: 0 36px 0 14px;
   border: 1px solid var(--color-border-field);
   border-radius: var(--radius-small);
   /* Browsers do not let their own arrow be moved, so this one replaces it. Same color as the text. */
@@ -27,12 +36,64 @@
 }
 
 .active {
+  padding-left: 46px;
   border-color: var(--color-accent);
   background-color: var(--color-accent-background);
 }
 
 .select option {
-  background: var(--color-panel);
+  background-color: var(--color-panel);
+}
+
+/* Browsers that let the list be styled show the icons in it. The others keep their own list. */
+@supports (appearance: base-select) {
+  .select,
+  .select::picker(select) {
+    appearance: base-select;
+  }
+
+  .select {
+    align-items: center;
+    width: 350px;
+  }
+
+  /* The arrow is already in the background of the select. */
+  .select::picker-icon {
+    display: none;
+  }
+
+  .select::picker(select) {
+    margin: 4px 0;
+    padding: 6px;
+    border: 1px solid var(--color-border-field);
+    border-radius: var(--radius-small);
+    background: var(--color-panel);
+    color: var(--color-text);
+    scrollbar-color: var(--color-border-strong) var(--color-panel);
+    scrollbar-width: thin;
+  }
+
+  .select option {
+    min-height: 38px;
+    padding: 0 10px 0 44px;
+    border-radius: var(--radius-small);
+    background: var(--option-icon, none) no-repeat 10px center / 22px 22px;
+  }
+
+  .select option::checkmark {
+    display: none;
+  }
+
+  .select option:hover,
+  .select option:focus-visible {
+    background-color: var(--color-slot-category);
+  }
+
+  .select option:checked {
+    background-color: var(--color-accent-background);
+    color: var(--color-accent);
+    font-weight: 700;
+  }
 }
 
 .hint {
