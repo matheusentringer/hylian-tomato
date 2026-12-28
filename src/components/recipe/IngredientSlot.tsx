@@ -34,9 +34,11 @@ export function IngredientSlot({ slot, selectedIngredient }: IngredientSlotProps
       <span className={styles.icon}>
         <SlotIcon slot={slot} />
       </span>
-      <div className={styles.content}>
+      <div className={styles.heading}>
         <p className={styles.label}>{getSlotLabel(slot)}</p>
         {isSelected && <SelectedMatch slot={slot} ingredient={selectedIngredient} />}
+      </div>
+      <div className={styles.options}>
         <SlotOptions slot={slot} />
       </div>
     </li>
