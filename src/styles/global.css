@@ -1,3 +1,6 @@
+@import "./fonts.css";
+@import "./tokens.css";
+
 *,
 *::before,
 *::after {
@@ -6,6 +9,32 @@
 
 body {
   margin: 0;
-  background: #110f0b;
-  color: #f3ead6;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-title);
+  font-weight: 400;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold-bright);
+  outline-offset: 2px;
 }

@@ -4,6 +4,7 @@ import enDishTypes from '../locales/en/dishTypes.json';
 import enEffects from '../locales/en/effects.json';
 import enIngredientGroups from '../locales/en/ingredientGroups.json';
 import enIngredients from '../locales/en/ingredients.json';
+import enRecipeCard from '../locales/en/recipeCard.json';
 import enRecipeNotes from '../locales/en/recipeNotes.json';
 import enRecipes from '../locales/en/recipes.json';
 import enUnlistedIngredients from '../locales/en/unlistedIngredients.json';
@@ -20,6 +21,7 @@ export const resources = {
     effects: enEffects,
     ingredientGroups: enIngredientGroups,
     ingredients: enIngredients,
+    recipeCard: enRecipeCard,
     recipeNotes: enRecipeNotes,
     recipes: enRecipes,
     unlistedIngredients: enUnlistedIngredients,

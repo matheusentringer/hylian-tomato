@@ -1,0 +1,15 @@
+.group {
+  margin: 3px 0 0;
+  color: var(--color-text-secondary);
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.title {
+  color: var(--color-text);
+}
+
+/* The button is taller than its text, which already leaves space below it. */
+.collapsible {
+  margin-bottom: -8px;
+}

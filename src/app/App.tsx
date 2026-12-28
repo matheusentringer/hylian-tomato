@@ -1,11 +1,5 @@
-import { useTranslation } from 'react-i18next';
+import { ComponentPreview } from './ComponentPreview';
 
 export function App() {
-  const { t } = useTranslation();
-
-  return (
-    <main>
-      <h1>{t('siteName')}</h1>
-    </main>
-  );
+  return <ComponentPreview />;
 }

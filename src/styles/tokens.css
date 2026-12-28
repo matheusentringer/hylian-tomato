@@ -1,0 +1,42 @@
+:root {
+  /* Surfaces, from the page background to the cards */
+  --color-background: #110f0b;
+  --color-panel: #17140f;
+  --color-card: #1b1812;
+  --color-slot: #15120d;
+  --color-slot-category: #262014;
+
+  /* Borders */
+  --color-border: #3a301e;
+  --color-border-strong: #5a4a2b;
+  --color-border-category: #a98544;
+
+  /* Text */
+  --color-text: #f3ead6;
+  --color-text-secondary: #d5c9ae;
+  --color-text-muted: #c8bb9f;
+  --color-gold: #e0bd72;
+  --color-gold-bright: #f4dca4;
+
+  /* Logo */
+  --color-tomato: #ee6a54;
+  --color-leaf: #8fbf5f;
+
+  --font-title: "Marcellus", Georgia, serif;
+  --font-body: "Alegreya Sans", "Segoe UI", sans-serif;
+
+  --radius-small: 6px;
+  --radius-large: 8px;
+  --touch-target: 44px;
+}
+
+/* The accent color follows the game. */
+[data-game="totk"] {
+  --color-accent: #63dba0;
+  --color-accent-background: #17382a;
+}
+
+[data-game="botw"] {
+  --color-accent: #7fcbe8;
+  --color-accent-background: #173340;
+}

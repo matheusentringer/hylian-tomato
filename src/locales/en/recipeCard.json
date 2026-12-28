@@ -1,0 +1,23 @@
+{
+  "cookbookNumber": "No. {{number}}",
+  "fitsHere": "{{ingredient}} fits here",
+  "canBeAdded": "{{ingredient}} can be added without canceling",
+  "monsterPartExamples": "Horns, fangs, claws, guts, jelly...",
+  "categoryWithEffect": "{{category}} with this effect",
+  "categoryWithoutEffect": "{{category}} with no effect",
+  "showOptions_one": "See {{count}} option",
+  "showOptions_other": "See all {{count}} options",
+  "hideOptions": "Hide list",
+  "optionGroup": "{{title}}:",
+  "noEffect": "No effect",
+  "withEffect": "With the effect",
+  "neutral": "Neutral, to fill the rest",
+  "effect": "Effect",
+  "ingredientGivesEffect": "{{ingredient}} gives \"{{effect}}\"",
+  "cancelableTitle": "Effect can be canceled",
+  "cancelableText": "{{cause}}, but an ingredient with a different effect cancels both. To keep it, use: {{keepers}}.",
+  "alwaysCanceledTitle": "Effect always cancels out",
+  "alwaysCanceledByOptions": "{{cause}}, but every other option brings a different effect. The dish has no effect.",
+  "alwaysCanceledByIngredients": "{{causes}}. Different effects cancel each other, so the dish has no effect.",
+  "oneSourceIsEnough": "Only one ingredient needs to bring the effect; the others can be neutral."
+}

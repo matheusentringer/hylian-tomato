@@ -68,7 +68,7 @@ export function getPossibleEffects({ options }: GameSlot): PossibleEffect[] {
 }
 
 /** The effect a slot brings no matter which ingredient fills it. */
-function getFixedEffect(slot: GameSlot): PossibleEffect {
+export function getFixedEffect(slot: GameSlot): PossibleEffect {
   const possibleEffects = getPossibleEffects(slot);
   return possibleEffects.length === 1 ? possibleEffects[0] : undefined;
 }

@@ -1,0 +1,73 @@
+.banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  background: var(--banner-color);
+  color: #f7eedb;
+}
+
+.text {
+  text-align: right;
+}
+
+.text p {
+  margin: 0;
+}
+
+.number {
+  padding-bottom: 6px;
+  font-family: var(--font-title);
+  font-size: 26px;
+  line-height: 1;
+}
+
+.type {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.banner[data-dish-type="skewers"] {
+  --banner-color: #7a3b22;
+}
+
+.banner[data-dish-type="meat"] {
+  --banner-color: #7c2a26;
+}
+
+.banner[data-dish-type="fishAndSeafood"] {
+  --banner-color: #235468;
+}
+
+.banner[data-dish-type="vegetablesAndFruit"] {
+  --banner-color: #3f5a2a;
+}
+
+.banner[data-dish-type="soupsAndStews"] {
+  --banner-color: #84531c;
+}
+
+.banner[data-dish-type="riceAndCurry"] {
+  --banner-color: #6d5a1f;
+}
+
+.banner[data-dish-type="breadsAndPies"] {
+  --banner-color: #75491f;
+}
+
+.banner[data-dish-type="omelets"] {
+  --banner-color: #7d6416;
+}
+
+.banner[data-dish-type="sweetsAndDrinks"] {
+  --banner-color: #7a3350;
+}
+
+.banner[data-dish-type="oddities"] {
+  --banner-color: #553a70;
+}
+
+.banner[data-dish-type="elixirs"] {
+  --banner-color: #22604d;
+}
