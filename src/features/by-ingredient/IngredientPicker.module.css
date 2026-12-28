@@ -22,3 +22,14 @@
   padding: 20px 18px;
   color: var(--color-text-muted);
 }
+
+/* Beside the results, the menu follows the page and fills the height of the screen. */
+@media (min-width: 861px) {
+  .picker {
+    position: sticky;
+    top: 16px;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 32px);
+  }
+}

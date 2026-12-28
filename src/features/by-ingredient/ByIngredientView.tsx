@@ -31,8 +31,8 @@ export function ByIngredientView(props: ByIngredientViewProps) {
 
   const selectIngredient = (newIngredient: IngredientId) => {
     onSelectIngredient(newIngredient);
-    if (layout.current && isSingleColumn(layout.current)) {
-      showResults();
+    if (layout.current) {
+      showResults(layout.current);
     }
   };
 
@@ -44,15 +44,24 @@ export function ByIngredientView(props: ByIngredientViewProps) {
   );
 }
 
+/** Brings the new results into view, wherever the page was. */
+function showResults(layout: HTMLElement) {
+  const heading = document.getElementById(resultsHeadingId);
+  if (!heading) return;
+
+  const isAboveScreen = heading.getBoundingClientRect().top < 0;
+  if (isSingleColumn(layout)) {
+    heading.focus({ preventScroll: true });
+    heading.scrollIntoView();
+  } else if (isAboveScreen) {
+    // The menu stays on screen, so it also keeps the focus.
+    heading.scrollIntoView();
+  }
+}
+
 /** On narrow screens the results are below the list, out of sight. */
 function isSingleColumn(layout: HTMLElement): boolean {
   return getComputedStyle(layout).gridTemplateColumns.split(' ').length === 1;
-}
-
-function showResults() {
-  const heading = document.getElementById(resultsHeadingId);
-  heading?.focus({ preventScroll: true });
-  heading?.scrollIntoView();
 }
 
 const matchFilters = ['all', 'needsItem', 'acceptsByCategory'] as const;
