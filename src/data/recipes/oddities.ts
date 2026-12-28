@@ -40,7 +40,7 @@ export const odditiesRecipes: RecipeEntry[] = [
     id: 'dark-stew',
     cookbookNumber: 140,
     onlyIn: 'totk',
-    slots: [item('dark-clump'), anyOf('meat'), anyOf('fish')],
+    slots: [item('dark-clump'), anyOf('meat'), anyOf('seafood')],
   },
   {
     id: 'dark-soup',

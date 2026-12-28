@@ -13,6 +13,24 @@ export interface IngredientCategory {
 export const categories = {
   fruit: { families: ['fruit'] },
   fruitExceptApples: { families: ['fruit'], except: ['apple', 'golden-apple'] },
+  // With Mighty Bananas, fruit pie becomes Fried Bananas.
+  fruitExceptApplesAndBananas: {
+    families: ['fruit'],
+    except: ['apple', 'golden-apple', 'mighty-bananas'],
+  },
+  // The game accepts only these as the second fruit of a fruitcake.
+  fruitcakeFruit: {
+    ingredients: [
+      'apple',
+      'golden-apple',
+      'wildberry',
+      'hydromelon',
+      'voltfruit',
+      'palm-fruit',
+      'mighty-bananas',
+      'hearty-durian',
+    ],
+  },
   // With Hylian Tomato, these recipes become a different dish.
   fruitExceptTomato: { families: ['fruit'], except: ['hylian-tomato'] },
   appleOrWildberry: { ingredients: ['apple', 'golden-apple', 'wildberry'] },
@@ -27,7 +45,6 @@ export const categories = {
   carrot: { families: ['carrot'] },
   pumpkin: { families: ['pumpkin'] },
   radish: { families: ['radish'] },
-  porridgeHerb: { ingredients: ['hyrule-herb', 'korok-frond', 'sundelion'] },
 
   meat: { families: ['meat'] },
 

@@ -30,6 +30,7 @@ export const vegetablesAndFruitRecipes: RecipeEntry[] = [
   {
     id: 'fried-wild-greens',
     cookbookNumber: 16,
+    hasNote: true,
     slots: [anyOf('green')],
   },
   {

@@ -5,6 +5,8 @@ import type { IngredientId } from '../../data/ingredients';
 export const categoryIcons: Record<CategoryId, IngredientId> = {
   fruit: 'apple',
   fruitExceptApples: 'wildberry',
+  fruitExceptApplesAndBananas: 'wildberry',
+  fruitcakeFruit: 'wildberry',
   fruitExceptTomato: 'apple',
   appleOrWildberry: 'apple',
   mushroom: 'hylian-shroom',
@@ -16,7 +18,6 @@ export const categoryIcons: Record<CategoryId, IngredientId> = {
   carrot: 'swift-carrot',
   pumpkin: 'fortified-pumpkin',
   radish: 'hearty-radish',
-  porridgeHerb: 'hyrule-herb',
   meat: 'raw-meat',
   fish: 'hyrule-bass',
   fishOrMushroom: 'hyrule-bass',

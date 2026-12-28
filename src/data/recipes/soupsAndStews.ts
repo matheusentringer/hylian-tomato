@@ -5,7 +5,7 @@ export const soupsAndStewsRecipes: RecipeEntry[] = [
     id: 'fragrant-seafood-stew',
     cookbookNumber: 39,
     onlyIn: 'totk',
-    slots: [anyOf('fish'), item('stambulb'), item('oil-jar')],
+    slots: [anyOf('seafood'), item('stambulb'), item('oil-jar')],
   },
   {
     id: 'fruity-tomato-stew',

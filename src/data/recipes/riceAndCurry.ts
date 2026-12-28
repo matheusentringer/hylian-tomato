@@ -212,7 +212,6 @@ export const riceAndCurryRecipes: RecipeEntry[] = [
     id: 'veggie-porridge',
     cookbookNumber: 104,
     onlyIn: 'totk',
-    hasNote: true,
-    slots: [anyOf('porridgeHerb'), item('fresh-milk'), item('hylian-rice')],
+    slots: [anyOf('green'), item('fresh-milk'), item('hylian-rice')],
   },
 ];

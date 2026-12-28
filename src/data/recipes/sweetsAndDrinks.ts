@@ -67,7 +67,12 @@ export const sweetsAndDrinksRecipes: RecipeEntry[] = [
     id: 'fruitcake',
     cookbookNumber: 126,
     hasNote: true,
-    slots: [anyOf('appleOrWildberry'), anyOf('fruit'), item('tabantha-wheat'), item('cane-sugar')],
+    slots: [
+      anyOf('appleOrWildberry'),
+      anyOf('fruitcakeFruit'),
+      item('tabantha-wheat'),
+      item('cane-sugar'),
+    ],
   },
   {
     id: 'carrot-cake',
@@ -89,7 +94,7 @@ export const sweetsAndDrinksRecipes: RecipeEntry[] = [
     id: 'fruit-pie',
     cookbookNumber: 130,
     slots: [
-      anyOf('fruitExceptApples'),
+      anyOf('fruitExceptApplesAndBananas'),
       item('tabantha-wheat'),
       item('goat-butter'),
       item('cane-sugar'),
@@ -112,7 +117,14 @@ export const sweetsAndDrinksRecipes: RecipeEntry[] = [
   },
   {
     id: 'warm-milk',
+    onlyIn: 'botw',
+    slots: [item('fresh-milk')],
+  },
+  {
+    // The same drink, renamed in Tears of the Kingdom.
+    id: 'milk',
     cookbookNumber: 133,
+    onlyIn: 'totk',
     slots: [item('fresh-milk')],
   },
   {

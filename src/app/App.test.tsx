@@ -20,8 +20,8 @@ describe('by ingredient', () => {
 
   test('starts with Hylian Tomato in Tears of the Kingdom', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Hylian Tomato' })).toBeInTheDocument();
-    expect(screen.getByText('12 recipes in Tears of the Kingdom')).toBeInTheDocument();
-    expect(getCards()).toHaveLength(12);
+    expect(screen.getByText('11 recipes in Tears of the Kingdom')).toBeInTheDocument();
+    expect(getCards()).toHaveLength(11);
   });
 
   test('shows the recipes of another ingredient', () => {
@@ -35,8 +35,8 @@ describe('by ingredient', () => {
     click('Needs this item (7)');
     expect(getCards()).toHaveLength(7);
 
-    click('Accepts it by category (5)');
-    expect(getCards()).toHaveLength(5);
+    click('Accepts it by category (4)');
+    expect(getCards()).toHaveLength(4);
   });
 
   test('searches the ingredient list', () => {

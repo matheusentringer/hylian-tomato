@@ -8,6 +8,14 @@
     "name": "fruit",
     "any": "Any fruit except apples"
   },
+  "fruitExceptApplesAndBananas": {
+    "name": "fruit",
+    "any": "Any fruit except apples and Mighty Bananas"
+  },
+  "fruitcakeFruit": {
+    "name": "fruit",
+    "any": "Any of these fruits"
+  },
   "fruitExceptTomato": {
     "name": "fruit",
     "any": "Any fruit"
@@ -49,10 +57,6 @@
   "radish": {
     "name": "radish",
     "any": "Any radish"
-  },
-  "porridgeHerb": {
-    "name": "herb",
-    "any": "Any of these herbs"
   },
   "meat": {
     "name": "meat",

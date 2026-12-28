@@ -1,20 +1,17 @@
 import { describe, expect, test } from 'vitest';
 import { gameIds } from '../data/games';
-import prototypeResults from '../test/prototypeResults.json';
+import auditedResults from '../test/auditedResults.json';
 import { filterByEffect, getAvailableEffects } from './effectFilter';
 import { getEffectOutcome } from './effectOutcome';
 import { getGameIngredients, getGameRecipes } from './gameRecipes';
 import { findRecipesWith } from './ingredientFilter';
 
-/** The prototype showed no warning for these, although their fixed ingredients cancel out. */
-const correctedOutcomes = {
-  totk: { 'creamy-heart-soup': ['alwaysCanceled'], 'noble-pursuit': ['alwaysCanceled'] },
-  botw: { 'creamy-heart-soup': ['alwaysCanceled'] },
-};
-
-/** prototypeResults.json was recorded by running the original HTML prototype. */
-describe.each(gameIds)('same results as the prototype in %s', (game) => {
-  const expected = prototypeResults[game];
+/**
+ * auditedResults.json was recorded after checking the data against several sources, as described in
+ * docs/data-sources.md. Update it only together with a correction that has sources of its own.
+ */
+describe.each(gameIds)('same results as in the data audit in %s', (game) => {
+  const expected = auditedResults[game];
   const recipes = getGameRecipes(game);
 
   test('recipe order', () => {
@@ -34,7 +31,7 @@ describe.each(gameIds)('same results as the prototype in %s', (game) => {
       }
     }
 
-    expect(outcomes).toEqual({ ...expected.effectOutcomes, ...correctedOutcomes[game] });
+    expect(outcomes).toEqual(expected.effectOutcomes);
   });
 
   test('recipes per effect', () => {
