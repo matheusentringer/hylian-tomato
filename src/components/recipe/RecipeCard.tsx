@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { EffectId } from '../../data/effects';
 import type { GameId } from '../../data/games';
@@ -23,7 +24,13 @@ interface RecipeCardProps {
   chosenEffect?: EffectId;
 }
 
-export function RecipeCard({ recipe, game, selectedIngredient, chosenEffect }: RecipeCardProps) {
+/** Memoized because a page can have more than a hundred cards. */
+export const RecipeCard = memo(function RecipeCard({
+  recipe,
+  game,
+  selectedIngredient,
+  chosenEffect,
+}: RecipeCardProps) {
   const { t } = useTranslation(['recipeCard', 'recipeNotes']);
   const names = useNames();
   const outcome: EffectOutcome = chosenEffect
@@ -56,4 +63,4 @@ export function RecipeCard({ recipe, game, selectedIngredient, chosenEffect }: R
       </div>
     </article>
   );
-}
+});

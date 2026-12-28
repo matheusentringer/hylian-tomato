@@ -1,0 +1,36 @@
+.switch {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-small);
+}
+
+.game {
+  min-height: 48px;
+  padding: 6px 18px;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: left;
+}
+
+.game:hover {
+  color: var(--color-text);
+}
+
+.game:first-child {
+  border-radius: 5px 0 0 5px;
+}
+
+.game:last-child {
+  border-radius: 0 5px 5px 0;
+}
+
+.game[aria-pressed="true"] {
+  background: var(--color-accent);
+  color: var(--color-text-on-accent);
+}

@@ -1,0 +1,46 @@
+{
+  "chooseGame": "Choose the game",
+  "games": {
+    "botw": "Breath of the Wild",
+    "totk": "Tears of the Kingdom"
+  },
+  "sections": "Sections",
+  "views": {
+    "byIngredient": "By ingredient",
+    "allRecipes": "All recipes"
+  },
+  "chooseIngredient": "Choose an ingredient",
+  "ingredientSearchPlaceholder": "Filter, e.g. carp",
+  "noIngredientFound": "No ingredient with that name in this game.",
+  "filterResults": "Filter results",
+  "matches": {
+    "all": "All ({{count}})",
+    "needsItem": "Needs this item ({{count}})",
+    "acceptsByCategory": "Accepts it by category ({{count}})"
+  },
+  "uniqueRecipes": "Unique recipes",
+  "recipeSearch": "Recipe or ingredient name",
+  "recipeSearchPlaceholder": "E.g. risotto",
+  "dishType": "Dish type",
+  "allDishTypes": "All",
+  "effect": "Effect",
+  "allEffects": "All effects",
+  "clearEffect": "Clear effect",
+  "effectFilterHint": "Cards show only ingredients that give this effect. Where none do, they show neutral ones that won't cancel it.",
+  "recipeCount_one": "{{count}} recipe in {{game}}",
+  "recipeCount_other": "{{count}} recipes in {{game}}",
+  "recipeCountWithEffect_one": "{{count}} recipe with the \"{{effect}}\" effect in {{game}}",
+  "recipeCountWithEffect_other": "{{count}} recipes with the \"{{effect}}\" effect in {{game}}",
+  "filteredCount_one": "{{shown}} of {{count}} recipe in {{game}}",
+  "filteredCount_other": "{{shown}} of {{count}} recipes in {{game}}",
+  "filteredCountWithEffect_one": "{{shown}} of {{count}} recipe with the \"{{effect}}\" effect in {{game}}",
+  "filteredCountWithEffect_other": "{{shown}} of {{count}} recipes with the \"{{effect}}\" effect in {{game}}",
+  "noRecipeWithEffect": "No recipes with this effect.",
+  "noRecipeFound": "No recipes match these filters. Try another term, go back to \"All\" or clear the effect.",
+  "effectConflict": "{{ingredient}} gives \"{{effect}}\", which cancels the chosen effect. Change the ingredient or clear the effect.",
+  "footer": {
+    "affiliation": "Fan guide, not affiliated with Nintendo. The Legend of Zelda and its images belong to Nintendo.",
+    "scope": "Covers only meals and elixirs made in a cooking pot; food roasted over a fire, boiled in hot springs or frozen is left out.",
+    "sources": "Recipes compiled from <dungeon>Zelda Dungeon Wiki</dungeon>, ConsolePulse and the open-source <cookbook>botw-cookbook</cookbook> project. Icons obtained from <zeldaWiki>Zelda Wiki</zeldaWiki>."
+  }
+}

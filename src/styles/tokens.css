@@ -6,6 +6,9 @@
   --color-slot: #15120d;
   --color-slot-category: #262014;
 
+  --color-header: #16130e;
+  --color-field: #0e0c09;
+
   /* Borders */
   --color-border: #3a301e;
   --color-border-strong: #5a4a2b;
@@ -15,8 +18,11 @@
   --color-text: #f3ead6;
   --color-text-secondary: #d5c9ae;
   --color-text-muted: #c8bb9f;
+  --color-placeholder: #a3967c;
+  --color-text-on-accent: #0d1511;
   --color-gold: #e0bd72;
   --color-gold-bright: #f4dca4;
+  --color-group-title: #c9a75f;
 
   /* Logo */
   --color-tomato: #ee6a54;
@@ -24,6 +30,9 @@
 
   --font-title: "Marcellus", Georgia, serif;
   --font-body: "Alegreya Sans", "Segoe UI", sans-serif;
+
+  --page-width: 1360px;
+  --page-padding: 28px;
 
   --radius-small: 6px;
   --radius-large: 8px;
@@ -39,4 +48,10 @@
 [data-game="botw"] {
   --color-accent: #7fcbe8;
   --color-accent-background: #173340;
+}
+
+@media (max-width: 600px) {
+  :root {
+    --page-padding: 16px;
+  }
 }

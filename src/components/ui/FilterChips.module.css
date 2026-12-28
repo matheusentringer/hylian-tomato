@@ -1,0 +1,28 @@
+.chip {
+  min-height: var(--touch-target);
+  padding: 4px 14px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-small);
+  background: var(--color-panel);
+  color: var(--color-text);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.chip:hover {
+  border-color: var(--color-gold);
+}
+
+.chip[aria-pressed="true"] {
+  border-color: var(--color-accent);
+  background: var(--color-accent-background);
+}
+
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}

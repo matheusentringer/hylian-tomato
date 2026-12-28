@@ -1,0 +1,36 @@
+.heading {
+  font-size: 40px;
+  line-height: 1.1;
+}
+
+.accent {
+  color: var(--color-accent);
+}
+
+.summary {
+  margin: 6px 0 0;
+  color: var(--color-text-secondary);
+  font-size: 18px;
+}
+
+.empty {
+  margin: 12px 0;
+  color: var(--color-text-secondary);
+  font-size: 19px;
+  text-wrap: pretty;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 32px;
+}
+
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}

@@ -2,6 +2,7 @@ import enCategories from '../locales/en/categories.json';
 import enCommon from '../locales/en/common.json';
 import enDishTypes from '../locales/en/dishTypes.json';
 import enEffects from '../locales/en/effects.json';
+import enGuide from '../locales/en/guide.json';
 import enIngredientGroups from '../locales/en/ingredientGroups.json';
 import enIngredients from '../locales/en/ingredients.json';
 import enRecipeCard from '../locales/en/recipeCard.json';
@@ -19,6 +20,7 @@ export const resources = {
     common: enCommon,
     dishTypes: enDishTypes,
     effects: enEffects,
+    guide: enGuide,
     ingredientGroups: enIngredientGroups,
     ingredients: enIngredients,
     recipeCard: enRecipeCard,

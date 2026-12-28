@@ -38,3 +38,11 @@ button {
   outline: 2px solid var(--color-gold-bright);
   outline-offset: 2px;
 }
+
+a {
+  color: var(--color-gold);
+}
+
+a:hover {
+  color: var(--color-gold-bright);
+}
