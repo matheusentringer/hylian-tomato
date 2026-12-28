@@ -8,6 +8,7 @@ function openApp(search = '') {
 }
 
 const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }));
+const pickIngredient = (name: string) => fireEvent.click(screen.getByRole('option', { name }));
 const type = (label: string, text: string) =>
   fireEvent.change(screen.getByRole('searchbox', { name: label }), { target: { value: text } });
 const chooseEffect = (effect: string) =>
@@ -24,7 +25,7 @@ describe('by ingredient', () => {
   });
 
   test('shows the recipes of another ingredient', () => {
-    click('Mighty Carp');
+    pickIngredient('Mighty Carp');
 
     expect(screen.getByRole('heading', { level: 1, name: 'Mighty Carp' })).toBeInTheDocument();
     expect(screen.getAllByText('Mighty Carp fits here').length).toBeGreaterThan(0);
@@ -40,15 +41,15 @@ describe('by ingredient', () => {
 
   test('searches the ingredient list', () => {
     type('Choose an ingredient', 'carp');
-    expect(screen.getByRole('button', { name: 'Sanke Carp' })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Apple' })).not.toBeInTheDocument();
+    expect(screen.getByRole('option', { name: 'Sanke Carp' })).toBeInTheDocument();
+    expect(screen.queryByRole('option', { name: 'Apple' })).not.toBeInTheDocument();
 
     type('Choose an ingredient', 'xyz');
     expect(screen.getByText('No ingredient with that name in this game.')).toBeInTheDocument();
   });
 
   test('explains when the ingredient cancels the chosen effect', () => {
-    click('Hydromelon');
+    pickIngredient('Hydromelon');
     chooseEffect('mighty');
 
     expect(getCards()).toHaveLength(0);
@@ -99,8 +100,8 @@ describe('games', () => {
     click('Breath of the Wild');
 
     expect(countEffects()).toBe(11);
-    expect(screen.queryByRole('button', { name: 'Hylian Tomato' })).not.toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Hearty Durian' })).toBeInTheDocument();
+    expect(screen.queryByRole('option', { name: 'Hylian Tomato' })).not.toBeInTheDocument();
+    expect(screen.getByRole('option', { name: 'Hearty Durian' })).toBeInTheDocument();
     expect(document.querySelector('[data-game="botw"]')).toBeInTheDocument();
 
     click('All recipes');
@@ -117,7 +118,7 @@ describe('page address', () => {
 
   test('follows the choices', () => {
     openApp();
-    click('Apple');
+    pickIngredient('Apple');
     chooseEffect('mighty');
 
     expect(window.location.search).toBe('?ingredient=apple&effect=mighty');

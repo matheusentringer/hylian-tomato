@@ -1,12 +1,12 @@
 import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { IngredientIcon } from '../../components/icons/IngredientIcon';
 import { SearchField } from '../../components/ui/SearchField';
 import type { GameId } from '../../data/games';
 import type { IngredientId } from '../../data/ingredients';
 import { getGameIngredients } from '../../domain/gameRecipes';
 import { searchIngredientGroups } from '../../domain/search';
 import { useNames } from '../../i18n/useNames';
+import { IngredientList } from './IngredientList';
 import styles from './IngredientPicker.module.css';
 
 interface IngredientPickerProps {
@@ -36,26 +36,11 @@ export function IngredientPicker({ game, selected, onSelect }: IngredientPickerP
         />
       </div>
 
-      <div className={styles.list}>
-        {groups.map((group) => (
-          <div key={group.id} className={styles.group}>
-            <h3 className={styles.groupName}>{names.ingredientGroup(group.id)}</h3>
-            {group.ingredients.map((ingredient) => (
-              <button
-                key={ingredient}
-                type="button"
-                className={styles.ingredient}
-                aria-pressed={ingredient === selected}
-                onClick={() => onSelect(ingredient)}
-              >
-                <IngredientIcon ingredient={ingredient} size={36} />
-                {names.ingredient(ingredient)}
-              </button>
-            ))}
-          </div>
-        ))}
-        {groups.length === 0 && <p className={styles.empty}>{t('noIngredientFound')}</p>}
-      </div>
+      {groups.length > 0 ? (
+        <IngredientList groups={groups} selected={selected} onSelect={onSelect} />
+      ) : (
+        <p className={styles.empty}>{t('noIngredientFound')}</p>
+      )}
     </section>
   );
 }

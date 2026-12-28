@@ -1,18 +1,22 @@
 import { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Footer } from '../components/layout/Footer';
 import { GameSwitch } from '../components/layout/GameSwitch';
 import { Header } from '../components/layout/Header';
 import { ViewTabs } from '../components/layout/ViewTabs';
+import { SkipLink } from '../components/ui/SkipLink';
 import { filterByEffect, getAvailableEffects } from '../domain/effectFilter';
 import { getGameRecipes } from '../domain/gameRecipes';
 import { AllRecipesView } from '../features/all-recipes/AllRecipesView';
 import { ByIngredientView } from '../features/by-ingredient/ByIngredientView';
 import { EffectFilter } from '../features/effect-filter/EffectFilter';
 import { switchGame } from '../features/guide/guideState';
+import { resultsHeadingId } from '../features/guide/ResultsHeading';
 import { useGuideState } from '../features/guide/useGuideState';
 import styles from './App.module.css';
 
 export function App() {
+  const { t } = useTranslation('guide');
   const { state, setState, update } = useGuideState();
   const { game, view, ingredient, effect, dishType, recipeQuery } = state;
 
@@ -33,6 +37,7 @@ export function App() {
 
   return (
     <div data-game={game}>
+      <SkipLink targetId={resultsHeadingId}>{t('skipToRecipes')}</SkipLink>
       <Header
         gameSwitch={
           <GameSwitch

@@ -1,4 +1,4 @@
-import { type ReactNode, useState } from 'react';
+import { type ReactNode, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { RecipeGrid } from '../../components/recipe/RecipeGrid';
 import { FilterChips } from '../../components/ui/FilterChips';
@@ -9,6 +9,7 @@ import { getConflictingEffect } from '../../domain/effectFilter';
 import type { GameRecipe } from '../../domain/gameRecipes';
 import { findRecipesWith } from '../../domain/ingredientFilter';
 import { useNames } from '../../i18n/useNames';
+import { ResultsHeading, resultsHeadingId } from '../guide/ResultsHeading';
 import results from '../guide/results.module.css';
 import { useRecipeCount } from '../guide/useRecipeCount';
 import styles from './ByIngredientView.module.css';
@@ -25,15 +26,33 @@ interface ByIngredientViewProps {
 }
 
 export function ByIngredientView(props: ByIngredientViewProps) {
-  const { game, ingredient, effect, onSelectIngredient } = props;
+  const { game, ingredient, onSelectIngredient } = props;
+  const layout = useRef<HTMLDivElement>(null);
+
+  const selectIngredient = (newIngredient: IngredientId) => {
+    onSelectIngredient(newIngredient);
+    if (layout.current && isSingleColumn(layout.current)) {
+      showResults();
+    }
+  };
 
   return (
-    <div className={styles.layout}>
-      <IngredientPicker game={game} selected={ingredient} onSelect={onSelectIngredient} />
-      {/* The key brings the filter back to "All" when the search changes. */}
-      <IngredientResults key={`${game} ${ingredient} ${effect}`} {...props} />
+    <div ref={layout} className={styles.layout}>
+      <IngredientPicker game={game} selected={ingredient} onSelect={selectIngredient} />
+      <IngredientResults {...props} />
     </div>
   );
+}
+
+/** On narrow screens the results are below the list, out of sight. */
+function isSingleColumn(layout: HTMLElement): boolean {
+  return getComputedStyle(layout).gridTemplateColumns.split(' ').length === 1;
+}
+
+function showResults() {
+  const heading = document.getElementById(resultsHeadingId);
+  heading?.focus({ preventScroll: true });
+  heading?.scrollIntoView();
 }
 
 const matchFilters = ['all', 'needsItem', 'acceptsByCategory'] as const;
@@ -49,7 +68,11 @@ function IngredientResults({
   const { t } = useTranslation(['guide', 'effects']);
   const names = useNames();
   const { describeTotal } = useRecipeCount(game, effect);
-  const [filter, setFilter] = useState<MatchFilter>('all');
+
+  // The filter goes back to "All" when the search changes.
+  const search = `${game} ${ingredient} ${effect}`;
+  const [chosen, setChosen] = useState<{ search: string; filter: MatchFilter }>();
+  const filter = chosen?.search === search ? chosen.filter : 'all';
 
   const conflictingEffect = effect && getConflictingEffect(ingredient, effect);
   const { needsItem, acceptsByCategory } = findRecipesWith(
@@ -64,7 +87,7 @@ function IngredientResults({
     <section className={results.results}>
       <div className={results.toolbar}>
         <div>
-          <h1 className={`${results.heading} ${results.accent}`}>{names.ingredient(ingredient)}</h1>
+          <ResultsHeading accent>{names.ingredient(ingredient)}</ResultsHeading>
           <p className={results.summary} aria-live="polite">
             {total === 0 ? t('guide:noRecipeWithEffect') : describeTotal(total)}
           </p>
@@ -76,7 +99,7 @@ function IngredientResults({
             label: t(`guide:matches.${value}`, { count: matches[value].length }),
           }))}
           value={filter}
-          onChange={setFilter}
+          onChange={(newFilter) => setChosen({ search, filter: newFilter })}
         />
       </div>
 

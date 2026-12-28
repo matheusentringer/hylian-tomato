@@ -1,0 +1,20 @@
+.link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 1;
+  padding: 10px 16px;
+  border-radius: var(--radius-small);
+  background: var(--color-gold);
+  color: var(--color-text-on-accent);
+  font-weight: 700;
+}
+
+.link:hover {
+  color: var(--color-text-on-accent);
+}
+
+/* Shown only to people who reach it with the keyboard. */
+.link:not(:focus) {
+  clip-path: inset(50%);
+}

@@ -12,6 +12,8 @@
   /* Borders */
   --color-border: #3a301e;
   --color-border-strong: #5a4a2b;
+  /* Fields have no other visible limit, so theirs needs 3:1 contrast. */
+  --color-border-field: #7a663c;
   --color-border-category: #a98544;
 
   /* Text */

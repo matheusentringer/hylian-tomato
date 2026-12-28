@@ -1,6 +1,12 @@
 .heading {
   font-size: 40px;
   line-height: 1.1;
+  scroll-margin-top: 16px;
+}
+
+/* It only receives focus from code, so an outline would suggest it can be clicked. */
+.heading:focus {
+  outline: none;
 }
 
 .accent {

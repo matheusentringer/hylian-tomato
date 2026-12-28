@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { useId, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TextButton } from '../../components/ui/TextButton';
 import type { EffectId } from '../../data/effects';
@@ -13,6 +13,13 @@ interface EffectFilterProps {
 export function EffectFilter({ effects, value, onChange }: EffectFilterProps) {
   const { t } = useTranslation(['guide', 'effects']);
   const selectId = useId();
+  const select = useRef<HTMLSelectElement>(null);
+
+  const clear = () => {
+    onChange(undefined);
+    // The button is about to disappear, and the focus would be lost with it.
+    select.current?.focus();
+  };
 
   return (
     <div className={styles.filter}>
@@ -20,6 +27,7 @@ export function EffectFilter({ effects, value, onChange }: EffectFilterProps) {
         {t('guide:effect')}
       </label>
       <select
+        ref={select}
         id={selectId}
         className={`${styles.select} ${value ? styles.active : ''}`}
         value={value ?? ''}
@@ -34,7 +42,7 @@ export function EffectFilter({ effects, value, onChange }: EffectFilterProps) {
       </select>
       {value && (
         <>
-          <TextButton onClick={() => onChange(undefined)}>{t('guide:clearEffect')}</TextButton>
+          <TextButton onClick={clear}>{t('guide:clearEffect')}</TextButton>
           <p className={styles.hint}>{t('guide:effectFilterHint')}</p>
         </>
       )}

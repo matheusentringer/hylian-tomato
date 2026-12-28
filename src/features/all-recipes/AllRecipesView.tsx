@@ -9,6 +9,7 @@ import type { GameId } from '../../data/games';
 import type { GameRecipe } from '../../domain/gameRecipes';
 import { searchRecipes } from '../../domain/search';
 import { useNames } from '../../i18n/useNames';
+import { ResultsHeading } from '../guide/ResultsHeading';
 import results from '../guide/results.module.css';
 import { useRecipeCount } from '../guide/useRecipeCount';
 import styles from './AllRecipesView.module.css';
@@ -52,7 +53,7 @@ export function AllRecipesView({
     <section className={results.results}>
       <div className={results.toolbar}>
         <div>
-          <h1 className={results.heading}>{t('guide:uniqueRecipes')}</h1>
+          <ResultsHeading>{t('guide:uniqueRecipes')}</ResultsHeading>
           <p className={results.summary} aria-live="polite">
             {shown.length === totalCount
               ? describeTotal(totalCount)
