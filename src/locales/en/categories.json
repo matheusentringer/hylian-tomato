@@ -1,79 +1,103 @@
 {
   "fruit": {
+    "name": "fruit",
     "any": "Any fruit",
     "differentKinds": "{{count}} different kinds of fruit"
   },
   "fruitExceptApples": {
+    "name": "fruit",
     "any": "Any fruit except apples"
   },
   "fruitExceptTomato": {
+    "name": "fruit",
     "any": "Any fruit"
   },
   "appleOrWildberry": {
+    "name": "apple or Wildberry",
     "any": "Any apple or Wildberry"
   },
   "mushroom": {
+    "name": "mushroom",
     "any": "Any mushroom",
     "differentKinds": "{{count}} different kinds of mushroom"
   },
   "green": {
+    "name": "green, herb or flower",
     "any": "Any green, herb or flower",
     "differentKinds": "{{count}} different kinds of green, herb or flower"
   },
   "greenExceptPumpkin": {
+    "name": "green, herb or flower",
     "any": "Any green, herb or flower except pumpkin"
   },
   "greenExceptCarrotAndPumpkin": {
+    "name": "green, herb or flower",
     "any": "Any green, herb or flower except carrot and pumpkin"
   },
   "carrotOrPumpkin": {
+    "name": "carrot or pumpkin",
     "any": "Any carrot or pumpkin"
   },
   "carrot": {
+    "name": "carrot",
     "any": "Any carrot"
   },
   "pumpkin": {
+    "name": "pumpkin",
     "any": "Any pumpkin"
   },
   "radish": {
+    "name": "radish",
     "any": "Any radish"
   },
   "porridgeHerb": {
+    "name": "herb",
     "any": "Any of these herbs"
   },
   "meat": {
+    "name": "meat",
     "any": "Any meat",
     "differentKinds": "{{count}} different kinds of meat"
   },
   "fish": {
+    "name": "fish",
     "any": "Any fish"
   },
   "porgy": {
+    "name": "porgy",
     "any": "Any porgy"
   },
   "crab": {
+    "name": "crab",
     "any": "Any crab"
   },
   "crabOrSnail": {
+    "name": "crab or snail",
     "any": "Any crab or snail"
   },
   "seafood": {
+    "name": "fish, crab or snail",
     "any": "Any fish, crab or snail",
     "differentKinds": "{{count}} different kinds of fish, crab or snail"
   },
   "seafoodExceptPorgyAndSalmon": {
+    "name": "fish, crab or snail",
     "any": "Any fish, crab or snail except porgy and salmon"
   },
   "nut": {
+    "name": "nut",
     "any": "Any nut"
   },
   "monsterPart": {
+    "name": "monster part",
     "any": "Any monster part"
   },
   "fishOrMushroom": {
+    "name": "fish or mushroom",
     "any": "Any fish or mushroom"
   },
   "greenOrMushroom": {
+    "name": "green, herb, flower or mushroom",
     "any": "Any green, herb, flower or mushroom"
   }
 }
