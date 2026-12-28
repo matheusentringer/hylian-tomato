@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+*.local
+*.log
+.DS_Store
+
+# Original prototype: a generated bundle with third-party code, kept local only
+/Hylian Tomato*.html
