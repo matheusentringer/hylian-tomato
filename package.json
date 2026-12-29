@@ -3,6 +3,12 @@
   "version": "0.0.0",
   "private": true,
   "description": "Unofficial fan guide to the recipes of Zelda: Breath of the Wild and Tears of the Kingdom",
+  "license": "MIT",
+  "homepage": "https://matheusentringer.github.io/hylian-tomato/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/matheusentringer/hylian-tomato.git"
+  },
   "type": "module",
   "engines": {
     "node": ">=24"

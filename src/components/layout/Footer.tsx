@@ -15,9 +15,20 @@ export function Footer() {
             t={t}
             i18nKey="footer.sources"
             components={{
-              dungeon: <SourceLink href="https://www.zeldadungeon.net/wiki/" />,
-              cookbook: <SourceLink href="https://github.com/Oasiris/botw-cookbook" />,
-              zeldaWiki: <SourceLink href="https://zeldawiki.wiki" />,
+              dungeon: <FooterLink href="https://www.zeldadungeon.net/wiki/" />,
+              cookbook: <FooterLink href="https://github.com/Oasiris/botw-cookbook" />,
+              zeldaWiki: <FooterLink href="https://zeldawiki.wiki" />,
+            }}
+          />
+        </p>
+        <p>
+          <Trans
+            t={t}
+            i18nKey="footer.contact"
+            components={{
+              issues: (
+                <FooterLink href="https://github.com/matheusentringer/hylian-tomato/issues" />
+              ),
             }}
           />
         </p>
@@ -27,6 +38,6 @@ export function Footer() {
 }
 
 /** `Trans` fills in the link text, which comes from the language files. */
-function SourceLink({ href, children }: { href: string; children?: ReactNode }) {
+function FooterLink({ href, children }: { href: string; children?: ReactNode }) {
   return <a href={href}>{children}</a>;
 }

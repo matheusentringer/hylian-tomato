@@ -12,6 +12,10 @@ The images in `src/assets/icons/` are icons of ingredients, dishes and effects f
 
 **These images are not covered by the license of this project's code.** Nobody receives permission to use them from this repository. The site also works without them: any missing icon is replaced by an original line drawing.
 
+## Removal requests
+
+If you own something shown here and want it removed, [open an issue](https://github.com/matheusentringer/hylian-tomato/issues). It will be taken down.
+
 ## Fonts
 
 [Marcellus](https://fontsource.org/fonts/marcellus) and [Alegreya Sans](https://fontsource.org/fonts/alegreya-sans) are distributed under the SIL Open Font License 1.1.

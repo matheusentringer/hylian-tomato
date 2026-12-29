@@ -42,6 +42,7 @@
   "footer": {
     "affiliation": "Fan guide, not affiliated with Nintendo. The Legend of Zelda and its images belong to Nintendo.",
     "scope": "Covers only meals and elixirs made in a cooking pot; food roasted over a fire, boiled in hot springs or frozen is left out.",
-    "sources": "Recipes compiled from <dungeon>Zelda Dungeon Wiki</dungeon>, ConsolePulse and the open-source <cookbook>botw-cookbook</cookbook> project, then checked against <zeldaWiki>Zelda Wiki</zeldaWiki> and data from the games. Icons obtained from Zelda Wiki."
+    "sources": "Recipes compiled from <dungeon>Zelda Dungeon Wiki</dungeon>, ConsolePulse and the <cookbook>botw-cookbook</cookbook> project, then checked against <zeldaWiki>Zelda Wiki</zeldaWiki> and data from the games. Icons obtained from Zelda Wiki.",
+    "contact": "Found a mistake, or own something shown here and want it removed? <issues>Open an issue on GitHub</issues>."
   }
 }
