@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <title>Hylian Tomato</title>
+  <!-- Tomatoes, from ripe to unripe -->
+  <g stroke-width="2">
+    <ellipse rx="8.4" ry="7.2" transform="translate(10 23.6) rotate(-10)" stroke="#ff221a" />
+    <ellipse rx="7.5" ry="6.5" transform="translate(47.2 19.9) rotate(-45)" stroke="#ff221a" />
+    <ellipse rx="8.5" ry="6.7" transform="translate(21.3 41.6) rotate(-25)" stroke="#ff7c05" />
+    <ellipse rx="8" ry="6.6" transform="translate(55 42.2) rotate(-40)" stroke="#ffb406" />
+    <ellipse rx="8.4" ry="6.8" transform="translate(38.1 54.7) rotate(-15)" stroke="#e2e30a" />
+  </g>
+  <!-- Main stem, from the first tomato to the last, then the three branches -->
+  <g stroke="#49ba45" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10.1 17.1C10.2 8 13.1 2.8 17.2 2.8C21.9 2.8 26.2 8.4 28.9 13.6C33.5 22.5 35.6 34.5 37.4 49" />
+    <path d="M28.5 11.3C33.5 12.3 39 13.1 42.9 16" />
+    <path d="M29 16.1C24.1 19.5 21.1 25.5 21.3 35.2" />
+    <path d="M34.8 29.2C39.1 33.1 45.4 34.5 51.4 38" />
+  </g>
+  <!-- Two leaves on each tomato -->
+  <g fill="#49ba45">
+    <ellipse rx="3.8" ry="1.4" transform="translate(6.7 14.7) rotate(33)" />
+    <ellipse rx="3.8" ry="1.4" transform="translate(13.2 14.9) rotate(-32)" />
+    <ellipse rx="3.8" ry="1.4" transform="translate(43.1 12.3) rotate(-88)" />
+    <ellipse rx="3.8" ry="1.4" transform="translate(40.2 17.1) rotate(-25)" />
+    <ellipse rx="3.8" ry="1.4" transform="translate(18.3 33.6) rotate(25)" />
+    <ellipse rx="3.8" ry="1.4" transform="translate(24.5 32.7) rotate(-35)" />
+    <ellipse rx="3.8" ry="1.4" transform="translate(52.4 34.3) rotate(-72)" />
+    <ellipse rx="3.8" ry="1.4" transform="translate(48 38.6) rotate(-12)" />
+    <ellipse rx="3.8" ry="1.4" transform="translate(34.5 46.7) rotate(37)" />
+    <ellipse rx="3.8" ry="1.4" transform="translate(40.3 46.4) rotate(-41)" />
+  </g>
+</svg>
