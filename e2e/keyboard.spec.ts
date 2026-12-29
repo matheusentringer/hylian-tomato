@@ -1,6 +1,10 @@
 import { expect, test } from '@playwright/test';
 
-test.beforeEach(({ page }) => page.goto('/'));
+test.beforeEach(async ({ page }) => {
+  await page.goto('/');
+  // Keys pressed before the page is drawn would be lost.
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+});
 
 test('choosing and clearing an effect keeps the focus on the filter', async ({ page }) => {
   const effect = page.getByRole('combobox', { name: 'Effect' });
